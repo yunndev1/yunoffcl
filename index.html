@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>penjelasan Tentang html,css,js by yunoffc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            height: 200vh;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://files.catbox.moe/hr1zwe.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInDown 1.5s;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: fadeIn 2s;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card h2 {
+            color: #4a6baf;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .card h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #4a6baf, #8a2387);
+            border-radius: 2px;
+        }
+        
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block:before {
+            content: 'Code';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+        
+        .robot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 150px;
+            height: 150px;
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .robot:hover {
+            transform: scale(1.1);
+        }
+        
+        .robot-speech {
+            position: absolute;
+            bottom: 170px;
+            right: 0;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 250px;
+            display: none;
+        }
+        
+        .robot-speech:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 30px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid white;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #4a6baf 0%, #8a2387 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .contact-form button {
+            background: linear-gradient(to right, #4a6baf, #8a2387);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background: linear-gradient(to right, #4a6baf, #8a2387);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+        
+        /* Animasi khusus */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+                padding: 0 1rem;
+            }
+            
+            .card h2 {
+                font-size: 2rem;
+            }
+            
+            .robot {
+                width: 100px;
+                height: 100px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .robot-speech {
+                width: 200px;
+            }
+        }
+        
+        .content-below {
+            margin-top: 100vh; /* Menempatkan konten di bawah cukup jauh */
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress bar bacaan -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Hero section -->
+    <section class="hero">
+        <h1 class="animate__animated animate__fadeInDown">Mengenal HTML, CSS & JavaScript</h1>
+        <p class="animate__animated animate__fadeIn animate__delay-1s">Panduan lengkap untuk memahami tiga pilar utama pengembangan web modern</p>
+        <button id="scrollButton" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full animateanimated animatebounceIn animate__delay-2s transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+            Mulai Belajar
+        </button>
+        <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/10 to-transparent"></div>
+    </section>
+    
+    <!-- Konten utama -->
+    <div class="container">
+        <!-- Bagian HTML -->
+        <section class="card animate__animated animate__fadeIn">
+            <h2>Apa itu HTML?</h2>
+            <p class="text-xl text-gray-700 mb-4">HTML (HyperText Markup Language) adalah tulang punggung dari setiap halaman web yang Anda kunjungi.</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/UB1O30fR-EE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <p>HTML bukanlah bahasa pemrograman, melainkan bahasa markup yang digunakan untuk membuat struktur dasar dan konten dari halaman web. Bayangkan HTML sebagai kerangka dari sebuah rumah - ia menentukan di mana pintu, jendela, dan ruangan berada, tetapi tidak menentukan warna cat atau gaya furnitur.</p>
+            
+            <p>HTML pertama kali dikembangkan oleh Tim Berners-Lee pada tahun 1990 dan sejak itu telah mengalami berbagai evolusi. Versi terbaru saat ini adalah HTML5 yang diluncurkan pada tahun 2014, membawa banyak fitur baru yang mendukung multimedia dan aplikasi web modern.</p>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Struktur Dasar HTML</h3>
+            
+            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Contoh Dokumen HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Ini adalah Heading Level 1&lt;/h1&gt;
+    &lt;p&gt;Ini adalah paragraf teks. HTML menggunakan tag untuk mendefinisikan elemen-elemen berbeda.&lt;/p&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Ini adalah item daftar&lt;/li&gt;
+        &lt;li&gt;Item daftar lainnya&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            
+            <p>HTML bekerja dengan sistem tag atau elemen yang mengelilingi konten dan memberikan makna pada konten tersebut. Setiap tag HTML memiliki tujuan khusus:</p>
+            
+            <ul class="list-disc pl-6 space-y-2 mb-6">
+                <li><strong>&lt;h1&gt; sampai &lt;h6&gt;:</strong> Untuk judul dan subjudul</li>
+                <li><strong>&lt;p&gt;:</strong> Untuk paragraf teks</li>
+                <li><strong>&lt;a&gt;:</strong> Untuk tautan (link)</li>
+                <li><strong>&lt;img&gt;:</strong> Untuk menyisipkan gambar</li>
+                <li><strong>&lt;div&gt; dan &lt;span&gt;:</strong> Untuk pengelompokan dan styling</li>
+                <li><strong>&lt;ul&gt;, &lt;ol&gt;, dan &lt;li&gt;:</strong> Untuk daftar</li>
+                <li><strong>&lt;form&gt;, &lt;input&gt;, &lt;button&gt;:</strong> Untuk formulir interaktif</li>
+            </ul>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Fitur-fitur HTML5</h3>
+            
+            <p>HTML5 memperkenalkan banyak elemen semantik baru yang membuat struktur dokumen lebih bermakna:</p>
+            
+            <div class="code-block">
+&lt;header&gt;&lt;/header&gt;          &lt;!-- Untuk kepala halaman --&gt;
+&lt;nav&gt;&lt;/nav&gt;                &lt;!-- Untuk navigasi --&gt;
+&lt;section&gt;&lt;/section&gt;        &lt;!-- Untuk bagian dokumen --&gt;
+&lt;article&gt;&lt;/article&gt;        &lt;!-- Untuk konten independen --&gt;
+&lt;aside&gt;&lt;/aside&gt;            &lt;!-- Untuk konten samping --&gt;
+&lt;footer&gt;&lt;/footer&gt;          &lt;!-- Untuk kaki halaman --&gt;
+            </div>
+            
+            <p>Selain itu, HTML5 juga mendukung multimedia secara native tanpa memerlukan plugin:</p>
+            
+            <div class="code-block">
+&lt;video controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    Browser Anda tidak mendukung tag video.
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    Browser Anda tidak mendukung tag audio.
+&lt;/audio&gt;
+            </div>
+            
+            <p class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">HTML adalah fondasi dari semua halaman web. Setiap pengembang web wajib memahami HTML dengan baik sebelum mempelajari teknologi web lainnya.</p>
+        </section>
+        
+        <!-- Bagian CSS -->
+        <section class="card animate__animated animate__fadeIn animate__delay-1s">
+            <h2>Apa itu CSS?</h2>
+            <p class="text-xl text-gray-700 mb-4">CSS (Cascading Style Sheets) adalah bahasa yang digunakan untuk mendesain tampilan halaman web.</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/yfoY53QXEnI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <p>Jika HTML adalah kerangka rumah, maka CSS adalah cat, furnitur, dan dekorasi yang membuat rumah tersebut terlihat indah dan nyaman. CSS bertanggung jawab atas semua aspek visual dari halaman web termasuk warna, tata letak, font, animasi, dan responsivitas.</p>
+            
+            <p>CSS pertama kali diusulkan oleh Håkon Wium Lie pada tahun 1994 dan menjadi rekomendasi W3C pada tahun 1996. Versi terbaru saat ini adalah CSS3 yang memperkenalkan banyak fitur baru seperti animasi, transisi, transformasi, dan grid layout.</p>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Cara Kerja CSS</h3>
+            
+            <p>CSS bekerja dengan sistem selektor dan deklarasi. Selektor menentukan elemen HTML mana yang akan diberi gaya, dan deklarasi menentukan gaya apa yang akan diterapkan.</p>
+            
+            <div class="code-block">
+/* Ini adalah komentar CSS */
+selector {
+    property: value;
+    property2: value2;
+}
+
+/* Contoh nyata */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.button {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.button:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Cara Menambahkan CSS ke HTML</h3>
+            
+            <p>Ada tiga cara utama untuk menambahkan CSS ke dokumen HTML:</p>
+            
+            <ol class="list-decimal pl-6 space-y-3 mb-6">
+                <li>
+                    <strong>Inline CSS:</strong> Menggunakan atribut style langsung pada elemen HTML
+                    <div class="code-block mt-2">
+&lt;h1 style="color: blue; font-size: 2em;"&gt;Judul&lt;/h1&gt;
+                    </div>
+                </li>
+                <li>
+                    <strong>Internal CSS:</strong> Menggunakan tag &lt;style&gt; dalam bagian &lt;head&gt; dokumen HTML
+                    <div class="code-block mt-2">
+&lt;head&gt;
+    &lt;style&gt;
+        h1 { color: blue; font-size: 2em; }
+    &lt;/style&gt;
+&lt;/head&gt;
+                    </div>
+                </li>
+                <li>
+                    <strong>External CSS:</strong> Membuat file CSS terpisah dan menautkannya ke HTML
+                    <div class="code-block mt-2">
+&lt;head&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+                    </div>
+                </li>
+            </ol>
+            
+            <p>Metode external CSS adalah yang paling direkomendasikan karena memisahkan konten dari presentasi dan memudahkan maintenance.</p>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Fitur-fitur CSS Modern</h3>
+            
+            <p>CSS3 memperkenalkan banyak fitur canggih yang memungkinkan desain web yang lebih menarik:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Flexbox</h4>
+                    <div class="code-block">
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">CSS Grid</h4>
+                    <div class="code-block">
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+}
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Animasi</h4>
+                    <div class="code-block">
+@keyframes example {
+    from { background-color: red; }
+    to { background-color: yellow; }
+}
+
+.animate {
+    animation-name: example;
+    animation-duration: 4s;
+}
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Transformasi</h4>
+                    <div class="code-block">
+.transform {
+    transform: rotate(30deg) scale(1.2);
+    transition: all 0.3s ease;
+}
+                    </div>
+                </div>
+            </div>
+            
+            <p class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">CSS adalah senjata utama desainer web dalam menciptakan pengalaman visual yang menarik dan konsisten di seluruh halaman web. Dengan CSS modern, hampir semua efek visual yang dapat dibayangkan bisa diwujudkan.</p>
+        </section>
+        
+        <!-- Bagian JavaScript -->
+        <section class="card animate__animated animate__fadeIn animate__delay-2s">
+            <h2>Apa itu JavaScript?</h2>
+            <p class="text-xl text-gray-700 mb-4">JavaScript adalah bahasa pemrograman yang membuat halaman web menjadi interaktif dan dinamis.</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/PkZNo7MFNFg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <p>Kembali ke analogi rumah, jika HTML adalah kerangka dan CSS adalah desain interior, maka JavaScript adalah sistem kelistrikan, pipa, dan semua fasilitas yang membuat rumah tersebut berfungsi dengan baik. JavaScript menambahkan perilaku dan interaktivitas ke halaman web.</p>
+            
+            <p>JavaScript pertama kali dikembangkan oleh Brendan Eich di Netscape pada tahun 1995 dalam waktu hanya 10 hari! Nama aslinya adalah Mocha, kemudian LiveScript, dan akhirnya JavaScript untuk menumpang popularitas Java saat itu. Meskipun namanya mirip, JavaScript tidak ada hubungannya dengan Java.</p>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Dasar-dasar JavaScript</h3>
+            
+            <p>Berikut contoh dasar penggunaan JavaScript:</p>
+            
+            <div class="code-block">
+// Ini adalah komentar satu baris
+/* Ini komentar 
+   multi-baris */
+
+// Variabel
+let nama = 'yunoffc';
+const umur = 20;
+var pekerjaan = 'Developer'; // var adalah cara lama
+
+// Fungsi
+function sapa(nama) {
+    return `Halo, ${nama}!`;
+}
+
+// Pengkondisian
+if (umur >= 18) {
+    console.log('Anda dewasa');
+} else {
+    console.log('Anda masih anak-anak');
+}
+
+// Perulangan
+for (let i = 0; i < 5; i++) {
+    console.log(`Iterasi ke-${i}`);
+}
+
+// Event Listener
+document.querySelector('button').addEventListener('click', function() {
+    alert('Tombol diklik!');
+});
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Cara Menambahkan JavaScript ke HTML</h3>
+            
+            <p>Ada beberapa cara untuk menambahkan JavaScript ke dokumen HTML:</p>
+            
+            <ol class="list-decimal pl-6 space-y-3 mb-6">
+                <li>
+                    <strong>Inline JavaScript:</strong> Menggunakan atribut event langsung pada elemen HTML
+                    <div class="code-block mt-2">
+&lt;button onclick="alert('Halo!')"&gt;Klik Saya&lt;/button&gt;
+                    </div>
+                </li>
+                <li>
+                    <strong>Internal JavaScript:</strong> Menggunakan tag &lt;script&gt; dalam dokumen HTML
+                    <div class="code-block mt-2">
+&lt;script&gt;
+    function sapa() {
+        alert('Halo!');
+    }
+&lt;/script&gt;
+&lt;button onclick="sapa()"&gt;Klik Saya&lt;/button&gt;
+                    </div>
+                </li>
+                <li>
+                    <strong>External JavaScript:</strong> Membuat file .js terpisah dan menautkannya ke HTML
+                    <div class="code-block mt-2">
+&lt;script src="script.js"&gt;&lt;/script&gt;
+                    </div>
+                </li>
+                <li>
+                    <strong>Defer/Async:</strong> Mengontrol waktu eksekusi script
+                    <div class="code-block mt-2">
+&lt;script defer src="script.js"&gt;&lt;/script&gt;
+&lt;script async src="analytics.js"&gt;&lt;/script&gt;
+                    </div>
+                </li>
+            </ol>
+            
+            <p>Seperti halnya CSS, metode external adalah yang paling direkomendasikan untuk memisahkan struktur (HTML), presentasi (CSS), dan perilaku (JavaScript).</p>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Fitur Modern JavaScript</h3>
+            
+            <p>Berikut beberapa fitur modern JavaScript (ES6+):</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Arrow Functions</h4>
+                    <div class="code-block">
+// Fungsi biasa
+function sum(a, b) {
+    return a + b;
+}
+
+// Arrow function
+const sum = (a, b) => a + b;
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Template Literals</h4>
+                    <div class="code-block">
+const name = 'John';
+const greeting = `Halo, ${name}!`;
+
+// Output: Halo, John!
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Destructuring</h4>
+                    <div class="code-block">
+const person = { name: 'John', age: 30 };
+const { name, age } = person;
+
+console.log(name); // John
+console.log(age);  // 30
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2 text-gray-800">Modules</h4>
+                    <div class="code-block">
+// file math.js
+export const sum = (a, b) => a + b;
+
+// file app.js
+import { sum } from './math.js';
+console.log(sum(2, 3)); // 5
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Manipulasi DOM dengan JavaScript</h3>
+            
+            <p>Salah satu penggunaan JavaScript yang sering adalah memanipulasi Document Object Model (DOM) - representasi HTML dalam bentuk objek yang bisa dimanipulasi:</p>
+            
+            <div class="code-block">
+// Memilih elemen
+const button = document.getElementById('myButton');
+const header = document.querySelector('h1');
+
+// Mengubah konten
+header.textContent = 'Judul Baru';
+button.innerHTML = '&lt;strong&gt;Klik&lt;/strong&gt; Saya';
+
+// Menambah kelas
+header.classList.add('highlight');
+
+// Event handling
+button.addEventListener('click', function() {
+    console.log('Button diklik!');
+    header.style.color = 'red';
+});
+
+// Membuat elemen baru
+const newPara = document.createElement('p');
+newPara.textContent = 'Ini paragraf baru!';
+document.body.appendChild(newPara);
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Contoh Interaktif</h3>
+            
+            <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="flex-1">
+                        <h4 class="font-semibold mb-3">Kalkulator Sederhana</h4>
+                        <div class="bg-white p-4 rounded-lg">
+                            <input type="number" id="num1" class="w-full p-2 mb-2 border rounded" placeholder="Angka pertama">
+                            <input type="number" id="num2" class="w-full p-2 mb-2 border rounded" placeholder="Angka kedua">
+                            <button onclick="hitung()" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">Hitung Penjumlahan</button>
+                            <p id="hasil" class="mt-3 text-center"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1">
+                        <h4 class="font-semibold mb-3">Generator Warna Acak</h4>
+                        <div class="bg-white p-4 rounded-lg text-center">
+                            <div id="warnaBox" class="w-full h-24 mb-4 rounded-lg"></div>
+                            <button onclick="generateWarna()" class="bg-purple-600 text-white py-2 px-4 rounded hover:bg-purple-700">Hasilkan Warna Baru</button>
+                            <p id="kodeWarna" class="mt-2 font-mono"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">JavaScript telah berkembang jauh dari bahasa scripting sederhana menjadi salah satu bahasa pemrograman paling populer di dunia. Dengan JavaScript, Anda dapat membangun segala sesuatu mulai dari animasi sederhana hingga aplikasi web kompleks yang berjalan di browser dan server.</p>
+        </section>
+        
+        <!-- Bagian interaksi ketiga teknologi -->
+        <section class="card animate__animated animate__fadeIn animate__delay-3s">
+            <h2>Bagaimana HTML, CSS, dan JavaScript Bekerja Bersama?</h2>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/gT0Lh1eYk78" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <p>Ketiga teknologi ini bekerja bersama dengan cara yang saling melengkapi:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                    <div class="text-5xl mb-4">📄</div>
+                    <h3 class="font-semibold text-xl mb-2">HTML</h3>
+                    <p>Menyediakan struktur dan konten dasar halaman web</p>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-lg text-center">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="font-semibold text-xl mb-2">CSS</h3>
+                    <p>Menentukan tampilan visual dan tata letak halaman</p>
+                </div>
+                
+                <div class="bg-green-50 p-4 rounded-lg text-center">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="font-semibold text-xl mb-2">JavaScript</h3>
+                    <p>Menambahkan interaktivitas dan perilaku dinamis</p>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Contoh Integrasi: Formulir Kontak</h3>
+            
+            <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label for="name" class="block mb-1">Nama Lengkap</label>
+                            <input type="text" id="name" class="w-full p-2 border rounded" required>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block mb-1">Email</label>
+                            <input type="email" id="email" class="w-full p-2 border rounded" required>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block mb-1">Pesan</label>
+                            <textarea id="message" rows="4" class="w-full p-2 border rounded"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700">Kirim Pesan</button>
+                    </form>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-3">Preview Pesan</h4>
+                        <div id="messagePreview" class="bg-white p-4 rounded-lg h-full">
+                            <p class="text-gray-500 text-center">Isi formulir untuk melihat pratinjau pesan...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p>Dalam contoh di atas:</p>
+            <ul class="list-disc pl-6 space-y-2 mb-6">
+                <li><strong>HTML</strong> menyediakan struktur form dengan input fields dan button</li>
+                <li><strong>CSS</strong> mengatur tata letak dan styling form</li>
+                <li><strong>JavaScript</strong> menambahkan fungsionalitas untuk menampilkan pratinjau pesan secara real-time dan menangani pengiriman form</li>
+            </ul>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-4 text-gray-800">Contoh Integrasi: Accordion FAQ</h3>
+            
+            <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full p-4 bg-white rounded-lg mb-2">
+                            <span>Apa perbedaan antara HTML, CSS, dan JavaScript?</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 bg-white rounded-b-lg">
+                            <p>HTML adalah struktur dasar halaman web (kerangka), CSS adalah tampilan visual (desain), dan JavaScript adalah fungsionalitas dan interaktivitas (perilaku). Ketiganya bekerja sama untuk membuat halaman web yang lengkap.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full p-4 bg-white rounded-lg mb-2">
+                            <span>Apakah saya harus mempelajari ketiganya sekaligus?</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 bg-white rounded-b-lg">
+                            <p>Tidak perlu. Mulailah dengan HTML terlebih dahulu untuk memahami struktur dasar. Kemudian lanjutkan dengan CSS untuk mempelajari styling, dan terakhir JavaScript untuk menambahkan interaktivitas. Ini adalah pendekatan bertahap yang paling efektif.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full p-4 bg-white rounded-lg mb-2">
+                            <span>Bagaimana cara terbaik mempraktikkan ketiga teknologi ini?</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 bg-white rounded-b-lg">
+                            <p>Buat proyek-proyek kecil seperti halaman profil, kalkulator, galeri gambar, atau daftar tugas. Mulailah dengan versi sederhana menggunakan HTML saja, lalu tambahkan CSS untuk styling, dan terakhir JavaScript untuk fungsionalitas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">Memahami bagaimana HTML, CSS, dan JavaScript bekerja bersama adalah kunci untuk menjadi pengembang web yang efektif. Mulailah dengan mempelajari masing-masing secara terpisah, kemudian berlatih mengintegrasikannya dalam proyek-proyek kecil.</p>
+        </section>
+        
+        <!-- Bagian penjelajahan lebih lanjut -->
+        <section class="card animate__animated animate__fadeIn animate__delay-4s">
+            <h2>Kemana Selanjutnya?</h2>
+            
+            <p>Setelah memahami dasar-dasar HTML, CSS, dan JavaScript, Anda mungkin ingin melanjutkan ke topik yang lebih advanced:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <a href="#" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="font-semibold text-lg mb-2 text-blue-600">Framework CSS</h3>
+                    <p>Seperti Bootstrap, Tailwind CSS, atau Bulma untuk pengembangan lebih cepat</p>
+                </a>
+                
+                <a href="#" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="font-semibold text-lg mb-2 text-green-600">Frontend Framework</h3>
+                    <p>Seperti React, Vue, atau Angular untuk aplikasi web yang kompleks</p>
+                </a>
+                
+                <a href="#" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="font-semibold text-lg mb-2 text-purple-600">Backend Development</h3>
+                    <p>Dengan Node.js, Express, dan database untuk aplikasi full-stack</p>
+                </a>
+            </div>
+            
+            <p>Sumber belajar yang direkomendasikan:</p>
+            
+            <ul class="list-disc pl-6 space-y-2 mb-6">
+                <li><strong>MDN Web Docs:</strong> Dokumentasi lengkap dari Mozilla</li>
+                <li><strong>freeCodeCamp:</strong> Kursus gratis dengan sertifikat</li>
+                <li><strong>Codecademy:</strong> Pembelajaran interaktif</li>
+                <li><strong>W3Schools:</strong> Tutorial sederhana dengan contoh langsung</li>
+            </ul>
+            
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-lg mb-6">
+                <h3 class="text-xl font-semibold mb-3">Proyek Latihan</h3>
+                <p>Coba bangun proyek-proyek sederhana ini untuk melatih keterampilan Anda:</p>
+                <ul class="list-inside list-disc space-y-1 mt-2">
+                    <li>Halaman profil pribadi</li>
+                    <li>Kalkulator sederhana</li>
+                    <li>Daftar tugas (to-do list)</li>
+                    <li>Formulir kontak dengan validasi</li>
+                    <li>Galeri gambar dengan lightbox</li>
+                </ul>
+            </div>
+            
+            <div class="bg-gray-100 p-6 rounded-lg">
+    <h3 class="text-xl font-semibold mb-3">Siap memulai?</h3>
+    <div class="flex flex-col md:flex-row gap-4">
+        <a href="https://youtu.be/MCVkMmYL-aY?si=Lq7ZvqFa0UeG_-pY" target="_blank">
+            <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg flex-1">
+                Lihat Tutorial Lengkap
+            </button>
+        </a>
+        <a href="https://www.codewithfaraz.com/article/103/50-html-css-and-javascript-projects-with-source-code-for-beginners" target="_blank">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg flex-1">
+                Lihat Contoh Kode
+            </button>
+        </a>
+        <a href="https://t.me/XmdNewsEra" target="_blank">
+            <button class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg flex-1">
+                Gabung Channel Developer
+            </button>
+        </a>
+    </div>
+</div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">All About My</h3>
+                    <p class="opacity-80">Saya Membuat web ini dengan tujuan agar pemula gampang untuk memahami javascript,html dan css karena saya tau bahwa mempelajari nya sangat susah jadi saya berinisiatif membuat web ini agar pemula dapat mengerti tentang html, css, javascript - yunoffc2025</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Kontak</h3>
+                    <ul class="space-y-2">
+                        <li><span class="opacity-80">Email: yunndevid@gmail.com </span></li>
+                        <li><span class="opacity-80">Telepon: 60177254297</span></li>
+                        <li><span class="opacity-80">Telegram: t.me/yunoffc</span></li>
+                    </ul>
+                </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="opacity-80">© 2025 WebDev Malaysia&Indonesia. Dibuat dengan ❤ oleh <span class="font-semibold">yunoffcXcode</span></p>
+                <p class="opacity-60 mt-2 text-sm">Dokumentasi ini dibuat sebagai bahan pembelajaran dan referensi bagi pengembang web pemula.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Robot Pembantu -->
+    <div class="robot floating" id="robot" onclick="toggleRobotSpeech()">
+        <img src="https://files.catbox.moe/fr0si6.jpg" alt="Robot asisten virtual dengan wajah ramah dan mata berkedip" />
+        <div class="robot-speech animate__animated animate__fadeIn" id="robotSpeech">
+            Hai! Aku bearrr, asisten virtualmu. Ada yang bisa aku bantu tentang HTML, CSS, atau JavaScript?
+        </div>
+    </div>
+    
+    <script>
+        // Fungsi untuk kalkulator
+        function hitung() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const hasilElement = document.getElementById('hasil');
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                hasilElement.textContent = 'Masukkan angka yang valid!';
+                hasilElement.style.color = 'red';
+            } else {
+                const hasil = num1 + num2;
+                hasilElement.textContent = `Hasil: ${hasil}`;
+                hasilElement.style.color = 'green';
+            }
+        }
+        
+        // Fungsi untuk generator warna acak
+        function generateWarna() {
+            const huruf = '0123456789ABCDEF';
+            let warna = '#';
+            
+            for (let i = 0; i < 6; i++) {
+                warna += huruf[Math.floor(Math.random() * 16)];
+            }
+            
+            document.getElementById('warnaBox').style.backgroundColor = warna;
+            document.getElementById('kodeWarna').textContent = warna;
+            document.getElementById('kodeWarna').style.color = warna;
+        }
+        
+        // Fungsi untuk form kontak
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Pesan berhasil dikirim! (Ini hanya simulasi)');
+        });
+        
+        // Fungsi untuk pratinjau pesan
+        document.getElementById('message').addEventListener('input', function() {
+            const message = this.value;
+            const preview = document.getElementById('messagePreview');
+            
+            if (message.trim() === '') {
+                preview.innerHTML = '<p class="text-gray-500 text-center">Isi formulir untuk melihat pratinjau pesan...</p>';
+            } else {
+                preview.innerHTML = `
+                    <h4 class="font-semibold mb-2">Pratinjau Pesan:</h4>
+                    <p>${message}</p>
+                `;
+            }
+        });
+        
+        // Fungsi untuk accordion FAQ
+        const accordionButtons = document.querySelectorAll('.accordion-button');
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.accordion-icon');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.textContent = '-';
+                } else {
+                    content.classList.add('hidden');
+                    icon.textContent = '+';
+                }
+            });
+        });
+        
+        // Fungsi untuk robot asisten
+        function toggleRobotSpeech() {
+            const speech = document.getElementById('robotSpeech');
+            speech.style.display = speech.style.display === 'block' ? 'none' : 'block';
+            
+            // Tutup otomatis setelah 7 detik
+            if (speech.style.display === 'block') {
+                setTimeout(() => {
+                    speech.style.display = 'none';
+                }, 7000);
+            }
+        }
+        
+        // Buat robot bicara secara acak
+        setInterval(() => {
+            const messages = [
+                "HTML adalah dasar untuk semua halaman web!",
+                "CSS membuat website jadi lebih menarik!",
+                "JavaScript memberi kehidupan pada website!",
+                "Klik aku jika perlu bantuan!",
+                "Semangat belajar coding! 💪"
+            ];
+            
+            if (Math.random() > 0.8) { // 20% chance untuk bicara
+                const speech = document.getElementById('robotSpeech');
+                speech.textContent = messages[Math.floor(Math.random() * messages.length)];
+                speech.style.display = 'block';
+                
+                setTimeout(() => {
+                    speech.style.display = 'none';
+                }, 3000);
+            }
+        }, 15000);
+        
+        // Animasi progress bar bacaan
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollProgress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollProgress + '%';
+        });
+        
+        // Efek ketikan untuk beberapa elemen
+        function typeWriter(element, text, speed) {
+            let i = 0;
+            element.textContent = '';
+            
+            function typing() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                }
+            }
+            
+            typing();
+        }
+        
+        // Jalankan efek ketikan setelah halaman dimuat
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.type-effect');
+            elements.forEach(el => {
+                const text = el.getAttribute('data-text') || el.textContent;
+                el.textContent = '';
+                typeWriter(el, text, 50);
+            });
+        });
+        
+        // Animasi scroll halus untuk link
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Deteksi hover untuk kartu
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 40px rgba(0,0,0,0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            });
+        });
+        
+        document.getElementById('scrollButton').addEventListener('click', function() {
+            // Dapatkan posisi elemen target
+            const targetElement = document.getElementById('targetSection');
+            
+            // Tambahkan animasi bounce untuk efek lebih hidup
+            this.classList.add('animateanimated', 'animatebounce');
+            
+            // Scroll ke elemen target
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+            
+            // Hapus animasi setelah selesai untuk bisa digunakan lagi
+            setTimeout(() => {
+                this.classList.remove('animateanimated', 'animatebounce');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
